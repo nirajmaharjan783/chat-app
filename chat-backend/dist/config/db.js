@@ -15,8 +15,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
 const connectDB = () => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        yield mongoose_1.default.connect(process.env.MONGO_URI);
         console.log("ENV CHECK:", process.env.MONGO_URI);
+        if (!process.env.MONGO_URI) {
+            throw new Error("MONGO_URI is missing in .env");
+        }
+        yield mongoose_1.default.connect(process.env.MONGO_URI);
         console.log("MongoDB connected");
     }
     catch (error) {
